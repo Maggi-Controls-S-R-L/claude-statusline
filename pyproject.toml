@@ -58,11 +58,16 @@ quote-style = "double"
 
 [tool.mypy]
 files = ["statusline.py", "scripts", "tests"]
+# Resolve `import preview` (scripts/preview.py) when mypy runs on single files.
+mypy_path = "scripts"
 python_version = "3.10"
 strict = true
 warn_unused_ignores = true
 warn_redundant_casts = true
 
 [tool.pytest.ini_options]
+# "scripts" lets tests `import preview`. It makes every scripts/ module
+# importable by its bare name, so script names must not clash with the stdlib
+# or installed packages.
 pythonpath = [".", "scripts"]
 testpaths = ["tests"]

@@ -48,6 +48,7 @@ include = ["statusline.py"]
 [tool.ruff]
 line-length = 88
 target-version = "py310"
+src = [".", "scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
@@ -63,5 +64,5 @@ warn_unused_ignores = true
 warn_redundant_casts = true
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = [".", "scripts"]
 testpaths = ["tests"]

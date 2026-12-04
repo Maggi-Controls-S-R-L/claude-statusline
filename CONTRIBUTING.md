@@ -5,26 +5,31 @@ Thanks for helping improve **claude-statusline**. It is a single-module project
 
 ## Development setup
 
-Use a per-project virtual environment — do not install the tooling into your
-base Python:
+The dev environment is managed with [uv](https://docs.astral.sh/uv/) and
+pinned in `uv.lock`, so your tools are the exact versions CI uses. Install uv,
+then from the repo root:
 
 ```sh
-python -m venv .venv
-# Windows:  .venv\Scripts\activate     POSIX:  source .venv/bin/activate
-python -m pip install -U pip           # pip >= 25.1 for --group
-pip install -e . --group dev
+uv sync            # creates .venv with the project and the dev group
 ```
+
+Nothing is installed into your base Python. After changing dependencies in
+`pyproject.toml`, run `uv lock` and commit `uv.lock` with the change; refresh
+the pinned tool versions from time to time with `uv lock --upgrade`.
 
 ## Running the checks
 
 These are exactly what CI runs, so run them before pushing:
 
 ```sh
-ruff check .
-ruff format --check .
-mypy
-pytest
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run pytest
 ```
+
+`uv run` uses the project `.venv`; with it activated, the bare commands work
+too.
 
 ## Previewing your changes locally
 
@@ -127,10 +132,10 @@ A release is cut from a green `main`. Steps:
    `chore(release): v1.1.0`).
 3. Open a PR, let CI pass, and squash-merge it into `main`.
 4. Wait for CI to go green on `main`.
-5. From the venv, run the release script:
+5. Run the release script:
 
    ```sh
-   python scripts/release.py
+   uv run python scripts/release.py
    ```
 
    It re-verifies a clean, up-to-date `main`, that the tag does not yet exist,

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Cut a release: verify, tag, push, and open a GitHub release.
 
-Run this from the repo root (inside the project venv) *after* you have bumped
-``__version__`` in ``statusline.py`` and pushed that commit to ``main``. The
+Run this from the repo root with ``uv run python scripts/release.py`` after you
+have bumped ``__version__`` in ``statusline.py`` and pushed that commit to
+``main``. The
 script never edits the version itself — choosing the next version is a
 deliberate human decision (see CONTRIBUTING.md).
 
@@ -69,7 +70,7 @@ def verify() -> None:
     py = sys.executable
     run(py, "-m", "ruff", "check", ".")
     run(py, "-m", "ruff", "format", "--check", ".")
-    run(py, "-m", "mypy", "statusline.py", "scripts/preview.py")
+    run(py, "-m", "mypy")
     run(py, "-m", "pytest", "-q")
 
 
